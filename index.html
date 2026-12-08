@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refleks Detailing – strona demonstracyjna</title>
+  <meta name="description" content="Strona demonstracyjna fikcyjnego studia detailingu Refleks Detailing.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Klasa "js" włącza menu rozwijane. Bez JavaScriptu linki nawigacji są zawsze widoczne. -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <header class="site-header">
+    <a class="brand" href="#start" aria-label="Refleks Detailing – początek strony">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Refleks<span class="brand__sub">Detailing</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+      <!-- Przycisk menu stoi w DOM PRZED listą linków – dzięki temu kolejność klawisza Tab jest prawidłowa. -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-lista">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+      <ul id="nav-lista" class="site-nav__list">
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#wycena">Wycena</a></li>
+        <li><a href="#o-demo">O stronie</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="tresc">
+    <!-- ===== PIERWSZY EKRAN ===== -->
+    <section class="hero" id="start" aria-labelledby="hero-tytul">
+      <!-- Warstwy dekoracyjne: tło i smuga światła (pointer-events: none w CSS) -->
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__sheen" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="eyebrow">Studio detailingu · strona demonstracyjna</p>
+        <h1 id="hero-tytul" class="hero__title">Refleks <br><span class="hero__title-accent">Detailing</span></h1>
+        <p class="hero__lead">Czyszczenie wnętrza, korekta lakieru i&nbsp;zabezpieczenie lakieru. Wybierz zakres prac i&nbsp;sprawdź, jak wygląda zapytanie o&nbsp;wycenę.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#wycena">Zapytaj o wycenę</a>
+          <a class="btn btn--ghost" href="#uslugi">Zobacz usługi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== USŁUGI ===== -->
+    <section class="section" id="uslugi" aria-labelledby="uslugi-tytul">
+      <div class="container">
+        <h2 id="uslugi-tytul" class="section__title">Usługi</h2>
+        <p class="section__intro">Kliknij usługę – jej nazwa trafi do formularza wyceny, a strona przewinie się do niego.</p>
+
+        <!-- Każda karta to zwykły link do #wycena: działa też bez JavaScriptu.
+             JavaScript dodatkowo wpisuje wybraną usługę w pole „Zakres prac”.
+             Link „Wybierz” rozciąga się na całą kartę (style.css: .btn--select::after). -->
+        <ul class="services" role="list">
+          <li class="service" data-service="wnetrze">
+            <span class="service__num" aria-hidden="true">01</span>
+            <h3 class="service__title">Czyszczenie wnętrza</h3>
+            <p class="service__text">Odkurzanie, pranie tapicerki, czyszczenie plastików i&nbsp;szyb od środka.</p>
+            <a class="btn btn--select" href="#wycena" data-select="wnetrze">
+              Wybierz<span class="visually-hidden">: czyszczenie wnętrza</span>
+            </a>
+          </li>
+          <li class="service" data-service="korekta">
+            <span class="service__num" aria-hidden="true">02</span>
+            <h3 class="service__title">Korekta lakieru</h3>
+            <p class="service__text">Polerowanie maszynowe, które zmniejsza widoczność rys i&nbsp;hologramów na lakierze.</p>
+            <a class="btn btn--select" href="#wycena" data-select="korekta">
+              Wybierz<span class="visually-hidden">: korekta lakieru</span>
+            </a>
+          </li>
+          <li class="service" data-service="zabezpieczenie">
+            <span class="service__num" aria-hidden="true">03</span>
+            <h3 class="service__title">Zabezpieczenie lakieru</h3>
+            <p class="service__text">Nałożenie powłoki ochronnej na przygotowany i&nbsp;odtłuszczony lakier.</p>
+            <a class="btn btn--select" href="#wycena" data-select="zabezpieczenie">
+              Wybierz<span class="visually-hidden">: zabezpieczenie lakieru</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== PORÓWNANIE „PRZED I PO” (WYŁĄCZONE) =====
+      Komponent jest gotowy, ale ukryty, dopóki nie ma zdjęć.
+      Jak włączyć:
+        1. Wstaw dwa PRAWDZIWE zdjęcia tego samego auta (to samo ujęcie) do folderu:
+             refleks/zdjecia/przed.jpg
+             refleks/zdjecia/po.jpg
+        2. Poniżej wpisz ścieżki w atrybutach:
+             data-before-src="zdjecia/przed.jpg"
+             data-after-src="zdjecia/po.jpg"
+           oraz opisz zdjęcia w data-before-alt i data-after-alt.
+      Skrypt (script.js, funkcja initPorownanie) wczyta oba pliki i dopiero wtedy pokaże sekcję.
+      Jeśli którykolwiek plik się nie wczyta, sekcja zostaje ukryta.
+    -->
+    <section class="section section--compare" id="porownanie" aria-labelledby="porownanie-tytul" hidden
+             data-before-src=""
+             data-after-src=""
+             data-before-alt="Auto przed usługą"
+             data-after-alt="To samo auto po usłudze">
+      <div class="container">
+        <h2 id="porownanie-tytul" class="section__title">Przed i po</h2>
+        <p class="section__intro">Przeciągnij suwak albo użyj strzałek, Home i End.</p>
+        <div class="compare" data-compare>
+          <img class="compare__img compare__img--before" alt="" data-compare-before>
+          <img class="compare__img compare__img--after" alt="" data-compare-after>
+          <span class="compare__tag compare__tag--before" aria-hidden="true">Przed</span>
+          <span class="compare__tag compare__tag--after" aria-hidden="true">Po</span>
+          <div class="compare__handle" role="slider" tabindex="0"
+               aria-label="Porównanie przed i po"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+               aria-valuetext="50% zdjęcia „przed”" data-compare-handle>
+            <span class="compare__knob" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARZ WYCENY ===== -->
+    <section class="section section--form" id="wycena" aria-labelledby="wycena-tytul">
+      <div class="container container--narrow">
+        <h2 id="wycena-tytul" class="section__title" tabindex="-1">Zapytaj o wycenę</h2>
+        <p class="demo-badge" id="demo-info">
+          <strong>Formularz demonstracyjny.</strong> Nic nie jest wysyłane – po sprawdzeniu pól zobaczysz tylko podgląd zgłoszenia.
+        </p>
+        <p class="services__status" id="wybor-status" role="status" aria-live="polite"></p>
+
+        <form class="quote-form" id="formularz" novalidate aria-describedby="demo-info">
+          <div class="field">
+            <label for="model">Model auta</label>
+            <input id="model" name="model" type="text" required autocomplete="off" maxlength="60"
+                   placeholder="np. kombi, rocznik 2019" aria-describedby="model-blad">
+            <p class="field__error" id="model-blad"></p>
+          </div>
+
+          <div class="field">
+            <label for="zakres">Zakres prac</label>
+            <select id="zakres" name="zakres" required aria-describedby="zakres-blad">
+              <option value="">– wybierz –</option>
+              <option value="wnetrze">Czyszczenie wnętrza</option>
+              <option value="korekta">Korekta lakieru</option>
+              <option value="zabezpieczenie">Zabezpieczenie lakieru</option>
+              <option value="nie-wiem">Jeszcze nie wiem</option>
+            </select>
+            <p class="field__error" id="zakres-blad"></p>
+          </div>
+
+          <div class="field">
+            <label for="kontakt">Kontakt <span class="field__hint">(e-mail lub telefon)</span></label>
+            <input id="kontakt" name="kontakt" type="text" required autocomplete="off" maxlength="80"
+                   placeholder="np. imie@przyklad.pl" aria-describedby="kontakt-blad">
+            <p class="field__error" id="kontakt-blad"></p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Pokaż podgląd zgłoszenia</button>
+          </div>
+        </form>
+
+        <section class="preview" id="podglad" hidden aria-labelledby="podglad-tytul">
+          <h3 id="podglad-tytul" class="preview__title" tabindex="-1">Zgłoszenie demonstracyjne <span class="preview__badge">podgląd · niewysłane</span></h3>
+          <dl class="preview__list">
+            <div><dt>Model auta</dt><dd data-preview="model"></dd></div>
+            <div><dt>Zakres prac</dt><dd data-preview="zakres"></dd></div>
+            <div><dt>Kontakt</dt><dd data-preview="kontakt"></dd></div>
+          </dl>
+          <p class="preview__note">To tylko podgląd. Strona jest demonstracją i&nbsp;nie przesyła danych.</p>
+          <button class="btn btn--ghost" type="button" id="edytuj">Wróć do edycji</button>
+        </section>
+      </div>
+    </section>
+
+    <section class="section section--about" id="o-demo" aria-labelledby="o-demo-tytul">
+      <div class="container container--narrow">
+        <h2 id="o-demo-tytul" class="section__title">O stronie</h2>
+        <p>Refleks Detailing to fikcyjne studio. Strona służy do pokazania układu, animacji i&nbsp;działania formularza. Nie zawiera prawdziwych danych kontaktowych, cen ani opinii.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Refleks Detailing · strona demonstracyjna fikcyjnej firmy</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
